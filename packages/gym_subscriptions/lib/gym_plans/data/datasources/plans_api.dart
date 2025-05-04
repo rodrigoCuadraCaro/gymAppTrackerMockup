@@ -49,6 +49,142 @@ class PlansApi {
           },
         ],
       },
+      {
+        "id": "2",
+        "name": "Premium Plan",
+        "description": "Access to gym facilities and classes",
+        "price": 49.99,
+        "duration": "1 month",
+        "image_url": "https://example.com/premium_plan.jpg",
+        "conditions": [
+          {
+            "id": "2",
+            "discount_percentage": 20,
+            "starts_at": null,
+            "ends_at": null,
+            "users_allowed": ["user3", "user4"],
+          },
+        ],
+      },
+      {
+        "id": "2",
+        "name": "Premium Plan",
+        "description": "Access to gym facilities and classes",
+        "price": 49.99,
+        "duration": "1 month",
+        "image_url": "https://example.com/premium_plan.jpg",
+        "conditions": [
+          {
+            "id": "2",
+            "discount_percentage": 20,
+            "starts_at": null,
+            "ends_at": null,
+            "users_allowed": ["user3", "user4"],
+          },
+        ],
+      },
+      {
+        "id": "2",
+        "name": "Premium Plan",
+        "description": "Access to gym facilities and classes",
+        "price": 49.99,
+        "duration": "1 month",
+        "image_url": "https://example.com/premium_plan.jpg",
+        "conditions": [
+          {
+            "id": "2",
+            "discount_percentage": 20,
+            "starts_at": null,
+            "ends_at": null,
+            "users_allowed": ["user3", "user4"],
+          },
+        ],
+      },
+      {
+        "id": "2",
+        "name": "Premium Plan",
+        "description": "Access to gym facilities and classes",
+        "price": 49.99,
+        "duration": "1 month",
+        "image_url": "https://example.com/premium_plan.jpg",
+        "conditions": [
+          {
+            "id": "2",
+            "discount_percentage": 20,
+            "starts_at": null,
+            "ends_at": null,
+            "users_allowed": ["user3", "user4"],
+          },
+        ],
+      },
+      {
+        "id": "2",
+        "name": "Premium Plan",
+        "description": "Access to gym facilities and classes",
+        "price": 49.99,
+        "duration": "1 month",
+        "image_url": "https://example.com/premium_plan.jpg",
+        "conditions": [
+          {
+            "id": "2",
+            "discount_percentage": 20,
+            "starts_at": null,
+            "ends_at": null,
+            "users_allowed": ["user3", "user4"],
+          },
+        ],
+      },
+      {
+        "id": "2",
+        "name": "Premium Plan",
+        "description": "Access to gym facilities and classes",
+        "price": 49.99,
+        "duration": "1 month",
+        "image_url": "https://example.com/premium_plan.jpg",
+        "conditions": [
+          {
+            "id": "2",
+            "discount_percentage": 20,
+            "starts_at": null,
+            "ends_at": null,
+            "users_allowed": ["user3", "user4"],
+          },
+        ],
+      },
+      {
+        "id": "2",
+        "name": "Premium Plan",
+        "description": "Access to gym facilities and classes",
+        "price": 49.99,
+        "duration": "1 month",
+        "image_url": "https://example.com/premium_plan.jpg",
+        "conditions": [
+          {
+            "id": "2",
+            "discount_percentage": 20,
+            "starts_at": null,
+            "ends_at": null,
+            "users_allowed": ["user3", "user4"],
+          },
+        ],
+      },
+      {
+        "id": "2",
+        "name": "Premium Plan",
+        "description": "Access to gym facilities and classes",
+        "price": 49.99,
+        "duration": "1 month",
+        "image_url": "https://example.com/premium_plan.jpg",
+        "conditions": [
+          {
+            "id": "2",
+            "discount_percentage": 20,
+            "starts_at": null,
+            "ends_at": null,
+            "users_allowed": ["user3", "user4"],
+          },
+        ],
+      },
     ];
 
     try {

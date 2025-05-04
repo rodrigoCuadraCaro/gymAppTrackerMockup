@@ -23,57 +23,59 @@ class WelcomePage extends StatelessWidget {
         return Column(
           children: [
             const WelcomeHeader(),
-            const SizedBox(height: 20),
-            Container(
-              padding: const EdgeInsets.all(16),
-              width: double.infinity,
-              child: SingleChildScrollView(
-                child: switch (state.status) {
-                  WelcomeStatus.initial => const Center(
-                    child: Text('Bienvenido'),
-                  ),
-                  WelcomeStatus.loading => const Center(
-                    child: CircularProgressIndicator(),
-                  ),
-                  WelcomeStatus.loaded => ListView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: state.plans.length,
-                    itemBuilder: (context, index) {
-                      return Container(
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Colors.black, width: 2),
-                        ),
-                        padding: const EdgeInsets.all(16),
-                        margin: const EdgeInsets.only(bottom: 16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                state.plans[index].name,
-                                style: const TextStyle(
-                                  fontSize: 30,
-                                  fontWeight: FontWeight.w600,
+            const SizedBox(height: 5),
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.all(16),
+                width: double.infinity,
+                child: SingleChildScrollView(
+                  child: switch (state.status) {
+                    WelcomeStatus.initial => const Center(
+                      child: Text('Bienvenido'),
+                    ),
+                    WelcomeStatus.loading => const Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                    WelcomeStatus.loaded => ListView.builder(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: state.plans.length,
+                      itemBuilder: (context, index) {
+                        return Container(
+                          decoration: BoxDecoration(
+                            border: Border.all(color: Colors.black, width: 2),
+                          ),
+                          padding: const EdgeInsets.all(16),
+                          margin: const EdgeInsets.only(bottom: 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  state.plans[index].name,
+                                  style: const TextStyle(
+                                    fontSize: 30,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                  softWrap: true,
                                 ),
-                                softWrap: true,
                               ),
-                            ),
-                            const SizedBox(height: 8),
-                            Text(state.plans[index].description),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                  // TODO: Handle this case.
-                  WelcomeStatus.empty => Text('no hay planes disponibles'),
-                  // TODO: Handle this case.
-                  WelcomeStatus.error => Text('Error'),
-                  // TODO: Handle this case.
-                  WelcomeStatus.success => Text('Success'),
-                },
+                              const SizedBox(height: 8),
+                              Text(state.plans[index].description),
+                            ],
+                          ),
+                        );
+                      },
+                    ),
+                    // TODO: Handle this case.
+                    WelcomeStatus.empty => Text('no hay planes disponibles'),
+                    // TODO: Handle this case.
+                    WelcomeStatus.error => Text('Error'),
+                    // TODO: Handle this case.
+                    WelcomeStatus.success => Text('Success'),
+                  },
+                ),
               ),
             ),
           ],
