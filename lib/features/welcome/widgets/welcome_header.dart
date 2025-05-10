@@ -1,7 +1,7 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:gym_crm/features/welcome/presentation/widgets/welcome_animated_texts.dart';
+import 'package:gym_crm/core/theme/text/app_text_theme.dart';
+import 'package:gym_crm/features/welcome/widgets/welcome_animated_texts.dart';
 
 class WelcomeHeader extends StatefulWidget {
   const WelcomeHeader({super.key});
@@ -25,9 +25,7 @@ class _WelcomeState extends State<WelcomeHeader> {
             fit: BoxFit.scaleDown,
             child: Text(
               isFinished ? 'Tu Gimnasio' : 'Con CRM Administra',
-              style: GoogleFonts.openSans(
-                textStyle: TextStyle(fontSize: 30, fontWeight: FontWeight.w600),
-              ),
+              style: AppTextTheme.headline,
               softWrap: true,
             ),
           ),

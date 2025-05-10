@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gym_crm/core/injection/dependency_injection.dart';
+import 'package:gym_crm/core/theme/app_theme.dart';
 
 import 'core/routes/app_routes.dart';
 
@@ -22,9 +23,9 @@ class MyApp extends StatelessWidget {
     return MaterialApp.router(
       title: 'Gym App',
       routerConfig: _router.router,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.system,
       debugShowCheckedModeBanner: false,
     );
   }
