@@ -7,14 +7,14 @@ part 'welcome_event.dart';
 part 'welcome_state.dart';
 
 class WelcomeBloc extends Bloc<WelcomeEvent, WelcomeState> {
-  final GetAllGymPlansUseCase getAllGymPlansUseCase;
+  final GymPlansUseCases gymPlansUseCases;
 
-  WelcomeBloc({required this.getAllGymPlansUseCase})
+  WelcomeBloc({required this.gymPlansUseCases})
     : super(WelcomeState.initial()) {
     on<LoadPlansEvent>((event, emit) async {
       emit(WelcomeState.loading());
       //Future.delayed(Duration(seconds: 5));
-      var result = await getAllGymPlansUseCase.call();
+      var result = await gymPlansUseCases.repository.getPlans();
       result.fold(
         (fail) {
           emit(WelcomeState.error(fail.failure.toString()));

@@ -51,6 +51,8 @@ dependencies:
   equatable: ^2.0.7
   gym_subscriptions:
     path: packages/gym_subscriptions/.
+  shared:
+    path: packages/shared/.
 
 dev_dependencies:
   flutter_test:

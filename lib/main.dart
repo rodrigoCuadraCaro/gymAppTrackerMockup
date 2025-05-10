@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:gym_crm/core/injection/dependency_injection.dart';
 
 import 'core/routes/app_routes.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await init();
   runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  final _router = AppRouter();
+  late final AppRouter _router;
 
-  MyApp({super.key});
+  MyApp({super.key}) {
+    _router = AppRouter();
+  }
 
   // This widget is the root of your application.
   @override

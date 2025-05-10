@@ -1,12 +1,28 @@
 import 'package:dartz/dartz.dart';
+import 'package:dio/dio.dart';
 import 'package:gym_subscriptions/gym_plans/data/entities/gym_plan.dart';
 
-class PlansApi {
-  // This class will handle the API calls related to plans
-  // For example, fetching all plans, fetching a single plan, etc.
-  // You can use Dio or any other HTTP client for making API calls
+class GymPlansDataSource {
+  final Dio _dio;
 
-  //simulate the API call
+  GymPlansDataSource(this._dio);
+
+  // Future<Either<Fail, List<GymPlanEntity>>> getAllPlans() async {
+  //   try {
+  //     final response = await _dio.get('/gym_plans');
+  //     if (response.statusCode == 200) {
+  //       List<GymPlanEntity> plans = (response.data as List)
+  //           .map((plan) => GymPlanEntity.fromJson(plan))
+  //           .toList();
+  //       return right(plans);
+  //     } else {
+  //       return left(Fail('Failed to load gym plans'));
+  //     }
+  //   } on DioException catch (e) {
+  //     return left(Fail(e.stackTrace));
+  //   }
+  // }
+
   Future<Either<Fail, List<GymPlanEntity>>> getAllPlans() async {
     await Future.delayed(Duration(seconds: 5));
     var response = await simmulatedApiCall();
