@@ -21,20 +21,20 @@ class PreviousStepEvent extends WelcomeEvent {
   List<Object?> get props => [];
 }
 
-class validateInputEvent extends WelcomeEvent {
-  final String inputText;
+class EmailChangedEvent extends WelcomeEvent {
+  final EmailFormz email;
 
-  const validateInputEvent(this.inputText);
+  const EmailChangedEvent(this.email);
 
   @override
-  List<Object?> get props => [inputText];
+  List<Object?> get props => [email];
 }
 
-class SaveInputEvent extends WelcomeEvent {
-  final String inputText;
+class SearchEmailEvent extends WelcomeEvent {
+  final String? email;
 
-  const SaveInputEvent(this.inputText);
+  const SearchEmailEvent(this.email);
 
   @override
-  List<Object?> get props => [inputText];
+  List<Object?> get props => [email];
 }

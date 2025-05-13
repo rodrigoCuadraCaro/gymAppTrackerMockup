@@ -16,7 +16,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with CallDebouncer {
     on<onEmailChangedEvent>((event, emit) {
       final email = EmailFormz.dirty(event.email);
       email.isValid
-          ? emit(state.copyWith(status: AuthStatus.initial, errorMessage: null))
+          ? emit(
+            state.copyWith(
+              status: AuthStatus.initial,
+              errorMessage: null,
+              email: email,
+            ),
+          )
           : emit(
             state.copyWith(
               status: AuthStatus.formzError,
@@ -45,8 +51,8 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with CallDebouncer {
       try {
         // Simulate a network call
         var response = await authUseCases.signInWithEmailAndPassword(
-          event.email,
-          event.password,
+          state.email?.value ?? '',
+          state.password?.value ?? '',
         );
         response.fold(
           (failure) {
@@ -59,6 +65,55 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with CallDebouncer {
           },
           (user) {
             emit(AuthState.authenticated(user));
+          },
+        );
+      } catch (e) {
+        emit(
+          state.copyWith(status: AuthStatus.error, errorMessage: e.toString()),
+        );
+      }
+    });
+
+    on<onSearchEmailEvent>((event, emit) async {
+      emit(state.copyWith(status: AuthStatus.loading, errorMessage: null));
+      try {
+        if (state.email!.isValid) {
+          emit(state.copyWith(status: AuthStatus.initial, errorMessage: null));
+        } else {
+          emit(
+            state.copyWith(
+              status: AuthStatus.formzError,
+              errorMessage: 'Ingrese un correo electrónico válido',
+            ),
+          );
+          return;
+        }
+
+        var response = await authUseCases.searchEmail(state.email?.value ?? '');
+        response.fold(
+          (failure) {
+            emit(
+              state.copyWith(
+                status: AuthStatus.error,
+                errorMessage: failure.failure.toString(),
+              ),
+            );
+          },
+          (found) {
+            found
+                ? emit(
+                  state.copyWith(
+                    status: AuthStatus.emailFound,
+                    errorMessage: null,
+                  ),
+                )
+                : emit(
+                  state.copyWith(
+                    status: AuthStatus.emailNotFound,
+                    errorMessage:
+                        'No se encontró una cuenta con ese correo electrónico.\nRegistrate ahora!',
+                  ),
+                );
           },
         );
       } catch (e) {

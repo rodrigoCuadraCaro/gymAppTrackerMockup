@@ -12,6 +12,9 @@ class AuthUseCases {
     String password,
   ) => repository.signInWithEmailAndPassword(email, password);
 
+  Future<Either<Fail, bool>> searchEmail(String email) =>
+      repository.searchEmail(email);
+
   Future<void> signUpWithEmailAndPassword(String email, String password) =>
       repository.signUpWithEmailAndPassword(email, password);
 

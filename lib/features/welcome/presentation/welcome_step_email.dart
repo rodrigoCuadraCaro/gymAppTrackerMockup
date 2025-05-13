@@ -54,11 +54,7 @@ class WelcomeStepEmail extends StatelessWidget {
                             : ElevatedButton(
                               onPressed: () {
                                 context.read<AuthBloc>().add(
-                                  AuthLoginEvent(
-                                    email: state.inputText ?? '',
-                                    password:
-                                        'dummyPassword', // Replace with actual password
-                                  ),
+                                  onSearchEmailEvent(),
                                 );
                               },
                               child: Text('Comenzar Registro'),

@@ -61,6 +61,7 @@ dependencies:
   formz: ^0.8.0
   flutter_debouncer: ^2.0.0
   rxdart: ^0.28.0
+  flutter_signin_button: ^2.0.0
 
 dev_dependencies:
   flutter_test:

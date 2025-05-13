@@ -6,6 +6,9 @@ enum AuthStatus {
   authenticated,
   unauthenticated,
   error,
+  success,
+  emailFound,
+  emailNotFound,
   formzError,
 }
 

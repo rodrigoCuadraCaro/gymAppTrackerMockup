@@ -28,6 +28,19 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
+  Future<Either<Fail, bool>> searchEmail(String email) async {
+    final response = await authDataSource.searchEmail(email);
+    return response.fold(
+      (fail) {
+        return left(fail);
+      },
+      (response) {
+        return right(response);
+      },
+    );
+  }
+
+  @override
   Future<Either<Fail, void>> resetPassword(String email) {
     // TODO: implement resetPassword
     throw UnimplementedError();

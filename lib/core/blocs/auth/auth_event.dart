@@ -15,13 +15,8 @@ class AuthStartInitialEvent extends AuthEvent {
 }
 
 class AuthLoginEvent extends AuthEvent {
-  final String email;
-  final String password;
-
-  const AuthLoginEvent({required this.email, required this.password});
-
   @override
-  List<Object?> get props => [email, password];
+  List<Object?> get props => [];
 }
 
 class onEmailChangedEvent extends AuthEvent {
@@ -40,6 +35,13 @@ class onPasswordChangedEvent extends AuthEvent {
 
   @override
   List<Object?> get props => [password];
+}
+
+class onSearchEmailEvent extends AuthEvent {
+  const onSearchEmailEvent();
+
+  @override
+  List<Object?> get props => [];
 }
 
 class AuthLogoutEvent extends AuthEvent {

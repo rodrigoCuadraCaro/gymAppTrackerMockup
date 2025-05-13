@@ -35,6 +35,21 @@ class AuthDataSource {
     }
   }
 
+  Future<Either<Fail, bool>> searchEmail(String email) async {
+    try {
+      // final response = await _dio.get('/search-email', queryParameters: {'email': email});
+      // Simulating a network call
+      var response = await simulatedApiCall();
+      if (response != null) {
+        // Simulated response
+        return right(true);
+      }
+      return right(false);
+    } on DioException catch (e) {
+      return left(Fail(e.stackTrace));
+    }
+  }
+
   Future<Either<Fail, Map<String, dynamic>>> simulatedApiCall() async {
     await Future.delayed(Duration(seconds: 5));
     Map<String, dynamic> jsonResponse = {

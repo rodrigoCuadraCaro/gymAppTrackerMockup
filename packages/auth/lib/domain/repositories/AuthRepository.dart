@@ -12,4 +12,5 @@ abstract class AuthRepository {
   );
   Future<Either<Fail, void>> signOut();
   Future<Either<Fail, void>> resetPassword(String email);
+  Future<Either<Fail, bool>> searchEmail(String email);
 }
