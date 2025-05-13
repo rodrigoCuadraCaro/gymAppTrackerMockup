@@ -55,21 +55,24 @@ class WelcomeBloc extends Bloc<WelcomeEvent, WelcomeState> {
     });
 
     on<SaveInputEvent>((event, emit) {
-      if (event.inputText.isNotEmpty) {
-        emit(
-          state.copyWith(
-            status: WelcomeStatus.loaded,
-            inputText: event.inputText,
-          ),
-        );
-      } else {
+      emit(state.copyWith(status: WelcomeStatus.loading));
+
+      if (event.inputText.isEmpty) {
         emit(
           state.copyWith(
             status: WelcomeStatus.error,
-            errorMessage: 'Input cannot be empty',
+            errorMessage: 'Escriba un correo',
           ),
         );
+        return;
       }
+
+      emit(
+        state.copyWith(
+          status: WelcomeStatus.success,
+          inputText: event.inputText,
+        ),
+      );
     });
   }
 }

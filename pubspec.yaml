@@ -53,6 +53,14 @@ dependencies:
     path: packages/gym_subscriptions/.
   shared:
     path: packages/shared/.
+  auth:
+    path: packages/auth/.
+  gym_access:
+    path: packages/gym_access/.
+  toastification: ^3.0.2
+  formz: ^0.8.0
+  flutter_debouncer: ^2.0.0
+  rxdart: ^0.28.0
 
 dev_dependencies:
   flutter_test:

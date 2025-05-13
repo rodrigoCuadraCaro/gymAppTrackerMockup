@@ -1,6 +1,5 @@
 import 'package:dartz/dartz.dart';
-
-import '../models/gym_plan_model.dart';
+import 'package:gym_subscriptions/gym_plans/domain/models/models.dart';
 
 abstract class GymPlanRepository {
   Future<Either<Fail, List<GymPlanModel>>> getPlans();
