@@ -18,11 +18,11 @@ class WelcomeStepEmail extends StatelessWidget {
             children: [
               Text(
                 'Crea tu cuenta\ne inicia tu mejor forma!',
-                style: AppTextTheme.headline,
+                style: AppText.headline(context),
               ),
               Text(
                 '(Puedes pedir que tu gym pre-registre tus datos!)',
-                style: AppTextTheme.subhead.copyWith(fontSize: 14),
+                style: AppText.subhead(context),
               ),
               const SizedBox(height: 30),
               BlocBuilder<AuthBloc, AuthState>(

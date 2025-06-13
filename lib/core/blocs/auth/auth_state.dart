@@ -10,6 +10,7 @@ enum AuthStatus {
   emailFound,
   emailNotFound,
   formzError,
+  passwordError,
 }
 
 class AuthState {

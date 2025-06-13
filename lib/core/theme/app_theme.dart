@@ -9,10 +9,10 @@ class AppTheme {
     return ThemeData(
       // Color Scheme
       colorScheme: ColorScheme.light(
-        primary: AppColors.primaryBackground,
-        secondary: AppColors.primaryGreyLight,
-        surface: AppColors.primaryBackground,
-        error: AppColors.primaryRedLight,
+        primary: AppColors.textBlack,
+        secondary: AppColors.textBlack,
+        surface: AppColors.backgroundLight,
+        error: AppColors.coralRed,
       ),
 
       // Text Theme
@@ -23,26 +23,25 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
         titleTextStyle: AppTextTheme.textTheme.headlineSmall!.copyWith(
-          color: AppColors.primaryBackground,
+          color: AppColors.backgroundLight,
         ),
-        iconTheme: const IconThemeData(color: AppColors.primaryGreenLight),
+        iconTheme: const IconThemeData(color: AppColors.textBlack),
       ),
 
       // Button Themes
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primaryGreyLight,
+          backgroundColor: AppColors.darkMediumGray,
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadius.extraLarge),
           ),
-          textStyle: AppTextTheme.button,
         ),
       ),
 
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: Colors.white,
+          foregroundColor: AppColors.darkMediumGray,
           padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
           textStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
         ),
@@ -51,53 +50,123 @@ class AppTheme {
       // Input Decoration
       inputDecorationTheme: InputDecorationTheme(
         floatingLabelStyle: TextStyle(
-          color: AppColors.primaryGreyLight,
+          color: AppColors.backgroundLight,
           fontSize: 16,
           fontWeight: FontWeight.w500,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.small),
-          borderSide: BorderSide(color: AppColors.primaryRedLight),
+          borderSide: BorderSide(color: AppColors.backgroundLight),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.small),
           borderSide: BorderSide(
-            color: AppColors.primaryGreyLight.withValues(alpha: 0.5),
+            color: AppColors.backgroundLight.withValues(alpha: 0.5),
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.small),
-          borderSide: BorderSide(color: AppColors.primaryGreyLight, width: 2),
+          borderSide: BorderSide(color: AppColors.backgroundLight, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.small),
-          borderSide: BorderSide(color: AppColors.primaryRedLight),
+          borderSide: BorderSide(color: AppColors.coralRed),
         ),
         contentPadding: const EdgeInsets.all(16),
       ),
 
       // Card Theme
       cardTheme: CardTheme(
-        elevation: 2,
+        color: AppColors.backgroundLight,
+        surfaceTintColor: AppColors.lightGray,
+        elevation: 5,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
-        margin: const EdgeInsets.all(8),
+        margin: const EdgeInsets.all(5),
       ),
-
-      // Add other component themes as needed
     );
   }
 
   static ThemeData get darkTheme {
-    return lightTheme.copyWith(
+    return ThemeData(
       colorScheme: ColorScheme.dark(
-        primary: AppColors.primaryBackground,
-        secondary: AppColors.primaryGreyLight,
-        surface: AppColors.primaryBackground,
-        error: AppColors.primaryRedLight,
+        primary: AppColors.textBlack,
+        secondary: AppColors.backgroundLight,
+        surface: AppColors.backgroundDark,
+        error: AppColors.coralRed,
       ),
-      // Override other properties for dark theme
+
+      // Text Theme
+      textTheme: AppTextThemeDark.textTheme,
+
+      // Component Themes
+      appBarTheme: AppBarTheme(
+        elevation: 0,
+        centerTitle: true,
+        titleTextStyle: AppTextTheme.textTheme.headlineSmall!.copyWith(
+          color: AppColors.backgroundLight,
+        ),
+        iconTheme: const IconThemeData(color: AppColors.textBlack),
+      ),
+
+      // Button Themes
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.darkMediumGray,
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.extraLarge),
+          ),
+        ),
+      ),
+
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.darkMediumGray,
+          padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
+          textStyle: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
+        ),
+      ),
+
+      // Input Decoration
+      inputDecorationTheme: InputDecorationTheme(
+        floatingLabelStyle: TextStyle(
+          color: AppColors.backgroundLight,
+          fontSize: 16,
+          fontWeight: FontWeight.w500,
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.small),
+          borderSide: BorderSide(color: AppColors.backgroundLight),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.small),
+          borderSide: BorderSide(
+            color: AppColors.backgroundLight.withValues(alpha: 0.5),
+          ),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.small),
+          borderSide: BorderSide(color: AppColors.backgroundLight, width: 2),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.small),
+          borderSide: BorderSide(color: AppColors.coralRed),
+        ),
+        contentPadding: const EdgeInsets.all(16),
+      ),
+
+      // Card Theme
+      cardTheme: CardTheme(
+        color: AppColors.backgroundLight,
+        surfaceTintColor: AppColors.lightGray,
+        elevation: 5,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.medium),
+        ),
+        margin: const EdgeInsets.all(5),
+      ),
     );
   }
 }

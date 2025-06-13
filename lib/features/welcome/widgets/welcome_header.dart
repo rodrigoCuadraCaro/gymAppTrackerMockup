@@ -25,7 +25,7 @@ class _WelcomeState extends State<WelcomeHeader> {
             fit: BoxFit.scaleDown,
             child: Text(
               isFinished ? 'Tu Gimnasio' : 'Con CRM Administra',
-              style: AppTextTheme.headline,
+              style: AppText.headline(context),
               softWrap: true,
             ),
           ),

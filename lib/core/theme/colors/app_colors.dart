@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color primaryBackground = Color(0xFF787586);
-  static const Color primaryGreyLight = Colors.white;
-  static const Color primaryBlue = Color(0xFF2B4DD9);
-  static const Color primaryRed = Color(0xFFC80023);
-  static const Color primaryRedLight = Color(0xFFFF3E50);
-  static const Color primaryGreenLight = Color(0xFF4CBE9F);
-  static const Color primaryGreen = Color(0xFF007853);
+  static const Color backgroundLight = Color(0xFFFAFAFA);
+  static const Color darkMediumGray = Color(0xFFE0E0E0);
+  static const Color textBlack = Color(0xFF141414);
+  static const Color lightGray = Color(0xFFEDEDED);
+
+  static const Color darkGray = Color(0xFF363636);
+  static const Color backgroundDark = Color(0xFF1A1A1A);
+
+  static const Color oliveGreen = Color(0xFF69A014);
+  static const Color coralRed = Color(0xFFC45C4A);
   // Add more colors as needed
 }

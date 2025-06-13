@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:gym_crm/features/login/presentation/login_page.dart';
 import 'package:gym_crm/features/welcome/bloc/welcome_bloc.dart';
-import 'package:gym_crm/features/welcome/presentation/welcome_step_email.dart';
 import 'package:gym_crm/features/welcome/presentation/welcome_step_initial.dart';
 import 'package:gym_crm/features/welcome/presentation/welcome_step_middle.dart';
 
@@ -28,7 +28,7 @@ class WelcomePage extends StatelessWidget {
           case 1:
             return const WelcomeStepMiddle();
           case 2:
-            return const WelcomeStepEmail();
+            return const LoginPage();
           default:
             return const WelcomeStepInitial();
         }

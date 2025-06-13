@@ -40,7 +40,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> with CallDebouncer {
           ? emit(state.copyWith(status: AuthStatus.initial, errorMessage: null))
           : emit(
             state.copyWith(
-              status: AuthStatus.formzError,
+              status: AuthStatus.passwordError,
               errorMessage: password.error.toString(),
             ),
           );

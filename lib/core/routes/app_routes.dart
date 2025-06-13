@@ -92,13 +92,7 @@ class AppRouter {
                     },
                   ),
                 ],
-                child: PhoneLayout(
-                  body: child,
-                  appBar: AppBar(
-                    title: const Text('Gym App'),
-                    centerTitle: true,
-                  ),
-                ),
+                child: PhoneLayoutFullScreen(body: child),
               ),
             );
           },

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_signin_button/flutter_signin_button.dart';
 import 'package:gym_crm/core/blocs/auth/auth_bloc.dart';
 import 'package:gym_crm/core/theme/text/app_text_theme.dart';
+import 'package:gym_crm/features/login/widgets/app_elevated_button.dart';
 
 class LoginPage extends StatelessWidget {
   const LoginPage({super.key});
@@ -15,112 +15,80 @@ class LoginPage extends StatelessWidget {
             previous.errorMessage != current.errorMessage;
       },
       builder: (context, state) {
-        return Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'Que bueno que volviste!',
-                style: AppTextTheme.headline,
-                textAlign: TextAlign.start,
-              ),
-              Text(
-                'Inicia sesión para continuar',
-                style: AppTextTheme.subhead.copyWith(fontSize: 14),
-                textAlign: TextAlign.start,
-              ),
-              const SizedBox(height: 30),
-              Form(
-                child: Column(
-                  children: [
-                    TextFormField(
-                      decoration: InputDecoration(
-                        labelText: 'Email',
-                        errorText:
-                            state.status == AuthStatus.formzError
-                                ? state.errorMessage
-                                : null,
-                      ),
-                      onChanged: (value) {
-                        context.read<AuthBloc>().add(
-                          onEmailChangedEvent(value),
-                        );
-                      },
-                    ),
-                    const SizedBox(height: 20),
-                    TextFormField(
-                      obscureText: true,
-                      decoration: InputDecoration(
-                        labelText: 'Contraseña',
-                        errorText:
-                            state.status == AuthStatus.formzError
-                                ? state.errorMessage
-                                : null,
-                      ),
-                      onChanged: (value) {
-                        context.read<AuthBloc>().add(
-                          onPasswordChangedEvent(value),
-                        );
-                      },
-                    ),
-                    Container(
-                      alignment: Alignment.centerRight,
-                      child: TextButton(
-                        onPressed: () {
-                          context.read<AuthBloc>().add(onSearchEmailEvent());
-                        },
-                        child: Text(
-                          'Olvidé mi contraseña',
-                          style: AppTextTheme.subhead.copyWith(fontSize: 14),
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Image.asset(
+              'assets/images/gym_duo.png',
+              height: 300,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  Container(
+                    alignment: Alignment.center,
+                    child: Text(
+                      'Bienvenido a tu nueva forma',
+                      style: AppText.headline(
+                        context,
+                        styleOverride: TextStyle(
+                          fontSize: 26.5,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
+                      textAlign: TextAlign.center,
                     ),
-                    const SizedBox(height: 15),
-                    state.status == AuthStatus.loading
-                        ? ElevatedButton(
-                          onPressed: () {},
-                          child: CircularProgressIndicator(),
-                        )
-                        : ElevatedButton(
-                          onPressed: () {
-                            context.read<AuthBloc>().add(AuthLoginEvent());
-                          },
-                          child: Text('Iniciar Sesión'),
-                        ),
-                    const SizedBox(height: 15),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Expanded(child: Divider()),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                          child: Text('o'),
-                        ),
-                        Expanded(child: Divider()),
-                      ],
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    'Unete a la comunidad de gimnasios locales y disfruta de una experiencia fitness en todo momento y cerca de ti',
+                    style: AppText.subhead(
+                      context,
+                      styleOverride: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w400,
+                      ),
                     ),
-                    const SizedBox(height: 15),
-                    SignInButton(
-                      Buttons.GoogleDark,
-                      text: 'Ingresar con Google',
-                      onPressed: () {},
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 100),
+                  AppButton(
+                    onPressed: () {},
+                    text: 'Iniciar Sesión',
+                    style: ElevatedButton.styleFrom(
+                      fixedSize: Size(double.maxFinite, 55),
                     ),
-                    SignInButton(
-                      Buttons.AppleDark,
-                      text: 'Ingresar con Apple',
-                      onPressed: () {},
+                  ),
+                  const SizedBox(height: 20),
+                  AppButton(
+                    onPressed: () {},
+                    variant: AppButtonVariant.secondary,
+                    text: 'Registrate',
+                    style: ElevatedButton.styleFrom(
+                      fixedSize: Size(double.maxFinite, 55),
                     ),
-                    SignInButton(
-                      Buttons.FacebookNew,
-                      text: 'Ingresar con Facebook',
-                      onPressed: () {},
+                  ),
+                  const SizedBox(height: 150),
+                  Text(
+                    'Al continuar aceptas nuestros Términos de Servicio y Política de Privacidad',
+                    textAlign: TextAlign.center,
+                    style: AppText.caption(
+                      context,
+                      styleOverride: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        color: Colors.grey[600],
+                      ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+            const SizedBox(height: 30),
+          ],
         );
       },
     );

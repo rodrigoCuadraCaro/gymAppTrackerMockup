@@ -14,11 +14,11 @@ class WelcomeStepInitial extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
                 'Comienza a entrenar hoy cerca de tu hogar, trabajo o donde quieras!',
-                style: AppTextTheme.headline,
+                style: AppText.headline(context),
               ),
               const SizedBox(height: 30),
               Lottie.asset(
@@ -28,6 +28,9 @@ class WelcomeStepInitial extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  fixedSize: Size(double.maxFinite, 55),
+                ),
                 onPressed: () {
                   context.read<WelcomeBloc>().add(const NextStepEvent());
                 },

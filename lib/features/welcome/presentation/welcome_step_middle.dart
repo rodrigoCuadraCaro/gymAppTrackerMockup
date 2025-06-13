@@ -14,21 +14,24 @@ class WelcomeStepMiddle extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
                 'Consulta tu subscripción y accede a tu gym con tu credencial virtual!',
-                style: AppTextTheme.headline,
+                style: AppText.headline(context),
               ),
               const SizedBox(height: 30),
               Lottie.asset(
                 'assets/lottie/woman_bench.json',
-                height: 350,
+                height: 300,
                 width: 358,
                 backgroundLoading: true,
               ),
               const SizedBox(height: 20),
               ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  fixedSize: Size(double.maxFinite, 55),
+                ),
                 onPressed: () {
                   context.read<WelcomeBloc>().add(const NextStepEvent());
                 },
