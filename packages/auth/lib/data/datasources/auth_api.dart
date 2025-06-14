@@ -1,41 +1,31 @@
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
+import 'package:shared/shared.dart';
 
 class AuthDataSource {
   final Dio _dio;
 
   AuthDataSource(this._dio);
 
-  Future<Either<Fail, Map<String, dynamic>>> signInWithEmailAndPassword(
+  Future<Either<Failure, Map<String, dynamic>>> signInWithEmailAndPassword(
     String email,
     String password,
   ) async {
     try {
-      // final response = await _dio.post(
-      //   '/login',
-      //   data: {'email': email, 'password': password},
-      // );
-      // Simulating a network call
-      var response = await simulatedApiCall();
-      // Simulated response
-      response.fold((fail) => left(fail), (data) {
-        if (data['auth-token'] == null) {
-          return left(Fail('Failed to login'));
-        }
-        return right(data);
-      });
-      return left(Fail('Failed to login'));
-      // if (response.statusCode == 200) {
-      //   return right(response.data);
-      // } else {
-      //   return left(Fail('Failed to login'));
-      // }
+      final response = await simulatedApiCall();
+      return response.fold(
+        (failure) => left(failure),
+        (data) =>
+            data['token'] != null
+                ? right(data)
+                : left(Failure('Failed to login')),
+      );
     } on DioException catch (e) {
-      return left(Fail(e.stackTrace));
+      return left(Failure('Network error', e.stackTrace));
     }
   }
 
-  Future<Either<Fail, bool>> searchEmail(String email) async {
+  Future<Either<Failure, bool>> searchEmail(String email) async {
     try {
       // final response = await _dio.get('/search-email', queryParameters: {'email': email});
       // Simulating a network call
@@ -46,11 +36,11 @@ class AuthDataSource {
       }
       return right(false);
     } on DioException catch (e) {
-      return left(Fail(e.stackTrace));
+      return left(Failure('Error Desconocido', e.stackTrace));
     }
   }
 
-  Future<Either<Fail, Map<String, dynamic>>> simulatedApiCall() async {
+  Future<Either<Failure, Map<String, dynamic>>> simulatedApiCall() async {
     await Future.delayed(Duration(seconds: 5));
     Map<String, dynamic> jsonResponse = {
       "id": "1",

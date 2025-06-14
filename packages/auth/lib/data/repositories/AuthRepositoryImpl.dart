@@ -2,6 +2,7 @@ import 'package:auth/data/datasources/auth_api.dart';
 import 'package:auth/domain/models/models.dart';
 import 'package:auth/domain/repositories/AuthRepository.dart';
 import 'package:dartz/dartz.dart';
+import 'package:shared/shared.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthDataSource authDataSource;
@@ -9,7 +10,7 @@ class AuthRepositoryImpl implements AuthRepository {
   AuthRepositoryImpl({required this.authDataSource});
 
   @override
-  Future<Either<Fail, UserModel>> signInWithEmailAndPassword(
+  Future<Either<Failure, UserModel>> signInWithEmailAndPassword(
     String email,
     String password,
   ) async {
@@ -28,7 +29,7 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Fail, bool>> searchEmail(String email) async {
+  Future<Either<Failure, bool>> searchEmail(String email) async {
     final response = await authDataSource.searchEmail(email);
     return response.fold(
       (fail) {
@@ -41,19 +42,19 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   @override
-  Future<Either<Fail, void>> resetPassword(String email) {
+  Future<Either<Failure, void>> resetPassword(String email) {
     // TODO: implement resetPassword
     throw UnimplementedError();
   }
 
   @override
-  Future<Either<Fail, void>> signOut() {
+  Future<Either<Failure, void>> signOut() {
     // TODO: implement signOut
     throw UnimplementedError();
   }
 
   @override
-  Future<Either<Fail, void>> signUpWithEmailAndPassword(
+  Future<Either<Failure, void>> signUpWithEmailAndPassword(
     String email,
     String password,
   ) {

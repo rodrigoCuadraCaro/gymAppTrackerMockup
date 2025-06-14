@@ -1,18 +1,19 @@
 import 'package:auth/domain/models/models.dart';
 import 'package:auth/domain/repositories/AuthRepository.dart';
 import 'package:dartz/dartz.dart';
+import 'package:shared/shared.dart';
 
 class AuthUseCases {
   final AuthRepository repository;
 
   AuthUseCases(this.repository);
 
-  Future<Either<Fail, UserModel>> signInWithEmailAndPassword(
+  Future<Either<Failure, UserModel>> signInWithEmailAndPassword(
     String email,
     String password,
   ) => repository.signInWithEmailAndPassword(email, password);
 
-  Future<Either<Fail, bool>> searchEmail(String email) =>
+  Future<Either<Failure, bool>> searchEmail(String email) =>
       repository.searchEmail(email);
 
   Future<void> signUpWithEmailAndPassword(String email, String password) =>
