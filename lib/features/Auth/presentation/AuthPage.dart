@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:gym_crm/core/blocs/auth/auth_bloc.dart';
+import 'package:gym_crm/core/routes/app_routes.dart';
 import 'package:gym_crm/core/theme/text/app_text_theme.dart';
-import 'package:gym_crm/features/login/widgets/app_elevated_button.dart';
+import 'package:gym_crm/features/Auth/widgets/app_elevated_button.dart';
 
-class LoginPage extends StatelessWidget {
-  const LoginPage({super.key});
+class AuthPage extends StatelessWidget {
+  const AuthPage({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +58,9 @@ class LoginPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 100),
                   AppButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      context.go(AppRoutes.login);
+                    },
                     text: 'Iniciar Sesión',
                     style: ElevatedButton.styleFrom(
                       fixedSize: Size(double.maxFinite, 55),
@@ -64,7 +68,9 @@ class LoginPage extends StatelessWidget {
                   ),
                   const SizedBox(height: 20),
                   AppButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      context.go(AppRoutes.register);
+                    },
                     variant: AppButtonVariant.secondary,
                     text: 'Registrate',
                     style: ElevatedButton.styleFrom(

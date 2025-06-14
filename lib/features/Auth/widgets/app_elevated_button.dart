@@ -4,15 +4,17 @@ import 'package:gym_crm/core/theme/colors/app_colors.dart';
 enum AppButtonVariant { primary, secondary }
 
 class AppButton extends StatelessWidget {
-  final String text;
+  final String? text;
+  final Widget? child;
   final VoidCallback onPressed;
   final AppButtonVariant variant;
   final ButtonStyle? style;
 
   const AppButton({
     super.key,
-    required this.text,
     required this.onPressed,
+    this.text,
+    this.child,
     this.variant = AppButtonVariant.primary,
     this.style,
   });
@@ -44,10 +46,16 @@ class AppButton extends StatelessWidget {
       textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
     );
 
-    return ElevatedButton(
-      onPressed: onPressed,
-      style: style?.merge(baseStyle) ?? baseStyle,
-      child: Text(text),
-    );
+    return text != null
+        ? ElevatedButton(
+          onPressed: onPressed,
+          style: style?.merge(baseStyle) ?? baseStyle,
+          child: Text(text ?? ''),
+        )
+        : ElevatedButton(
+          onPressed: onPressed,
+          style: style?.merge(baseStyle) ?? baseStyle,
+          child: child ?? const SizedBox.shrink(),
+        );
   }
 }

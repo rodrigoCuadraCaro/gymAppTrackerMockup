@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gym_crm/core/injection/dependency_injection.dart';
 import 'package:gym_crm/core/theme/app_theme.dart';
 
-import 'core/routes/app_routes.dart';
+import 'core/routes/routes.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

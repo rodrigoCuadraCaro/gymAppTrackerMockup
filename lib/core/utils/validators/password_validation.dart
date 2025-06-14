@@ -1,8 +1,7 @@
 import 'package:formz/formz.dart';
+import 'package:gym_crm/core/utils/validators/generic_validations.dart';
 
-enum validationError { empty, invalid }
-
-class PasswordFormz extends FormzInput<String, validationError> {
+class PasswordFormz extends FormzInput<String, GenericValidations> {
   const PasswordFormz.pure() : super.pure('');
   const PasswordFormz.dirty([super.value = '']) : super.dirty();
 
@@ -11,8 +10,8 @@ class PasswordFormz extends FormzInput<String, validationError> {
   );
 
   @override
-  validationError? validator(String? value) {
-    if (value == '' || value == null) return validationError.empty;
-    return passwordRegExp.hasMatch(value) ? null : validationError.invalid;
+  GenericValidations? validator(String? value) {
+    if (value == '' || value == null) return GenericValidations.empty;
+    return passwordRegExp.hasMatch(value) ? null : GenericValidations.invalid;
   }
 }

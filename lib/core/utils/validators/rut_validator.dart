@@ -1,16 +1,15 @@
 import 'package:formz/formz.dart';
+import 'package:gym_crm/core/utils/validators/generic_validations.dart';
 
-enum validationError { empty, invalid }
-
-class RutFormz extends FormzInput<String, validationError> {
+class RutFormz extends FormzInput<String, GenericValidations> {
   const RutFormz.pure() : super.pure('');
   const RutFormz.dirty([super.value = '']) : super.dirty();
 
   static final RegExp rutRegExp = RegExp(r'^\d{1,3}(\.\d{3})*-\d{1}$');
 
   @override
-  validationError? validator(String value) {
-    if (value.isEmpty) return validationError.empty;
-    return rutRegExp.hasMatch(value) ? null : validationError.invalid;
+  GenericValidations? validator(String value) {
+    if (value.isEmpty) return GenericValidations.empty;
+    return rutRegExp.hasMatch(value) ? null : GenericValidations.invalid;
   }
 }
