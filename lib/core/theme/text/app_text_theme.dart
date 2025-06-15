@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppTextTheme {
   // Base Text Style
-  static final TextStyle _baseTextStyle = GoogleFonts.robotoSlab(
+  static final TextStyle _baseTextStyle = GoogleFonts.openSans(
     fontWeight: FontWeight.normal,
     color: Colors.black,
   );
@@ -85,7 +85,7 @@ class AppTextTheme {
 
 class AppTextThemeDark {
   // Base Text Style
-  static final TextStyle _baseTextStyle = GoogleFonts.robotoSlab(
+  static final TextStyle _baseTextStyle = GoogleFonts.dmSans(
     fontWeight: FontWeight.normal,
     color: Colors.white,
   );

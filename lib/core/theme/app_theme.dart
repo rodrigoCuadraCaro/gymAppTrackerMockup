@@ -50,23 +50,23 @@ class AppTheme {
       // Input Decoration
       inputDecorationTheme: InputDecorationTheme(
         floatingLabelStyle: TextStyle(
-          color: AppColors.backgroundLight,
+          color: AppColors.textBlack,
           fontSize: 16,
           fontWeight: FontWeight.w500,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.small),
-          borderSide: BorderSide(color: AppColors.backgroundLight),
+          borderSide: BorderSide(color: AppColors.backgroundDark),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.small),
           borderSide: BorderSide(
-            color: AppColors.backgroundLight.withValues(alpha: 0.5),
+            color: AppColors.backgroundDark.withValues(alpha: 0.5),
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.small),
-          borderSide: BorderSide(color: AppColors.backgroundLight, width: 2),
+          borderSide: BorderSide(color: AppColors.backgroundDark, width: 2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.small),
@@ -108,6 +108,32 @@ class AppTheme {
           color: AppColors.backgroundLight,
         ),
         iconTheme: const IconThemeData(color: AppColors.textBlack),
+      ),
+
+      iconTheme: IconThemeData(color: AppColors.backgroundLight),
+
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          foregroundColor: AppColors.backgroundLight,
+          iconSize: 24,
+          padding: const EdgeInsets.all(8),
+        ),
+      ),
+
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        backgroundColor: AppColors.backgroundDark,
+        selectedItemColor: AppColors.backgroundLight,
+        unselectedItemColor: AppColors.darkMediumGray,
+        selectedLabelStyle: TextStyle(
+          color: AppColors.backgroundLight,
+          fontSize: 14,
+          fontWeight: FontWeight.w500,
+        ),
+        unselectedLabelStyle: TextStyle(
+          color: AppColors.darkMediumGray,
+          fontSize: 14,
+          fontWeight: FontWeight.w400,
+        ),
       ),
 
       // Button Themes
@@ -159,7 +185,7 @@ class AppTheme {
 
       // Card Theme
       cardTheme: CardTheme(
-        color: AppColors.backgroundLight,
+        color: AppColors.backgroundDark,
         surfaceTintColor: AppColors.lightGray,
         elevation: 5,
         shape: RoundedRectangleBorder(

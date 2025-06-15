@@ -122,14 +122,24 @@ class AppRouter {
                         },
                       ),
                     ],
-                    child: PhoneLayout(body: child),
+                    child: PhoneLayout(
+                      appBar: AppBar(
+                        title: Text('Home'),
+                        centerTitle: false,
+                        titleTextStyle: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                      body: child,
+                    ),
                   ),
                 );
               },
               routes: [
                 GoRoute(
                   path: AppRoutes.home,
-                  name: 'home',
+                  name: 'Home',
                   builder: (context, state) => const HomePage(),
                 ),
               ],
